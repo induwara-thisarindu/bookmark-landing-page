@@ -16,13 +16,14 @@ body {
   font-weight: 500;
   max-width: 1440px;
   margin: auto;
+  overflow-x: hidden;
 }
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem;
+  padding: 2rem 4rem;
 }
 
 .navbar .logo img{
@@ -32,7 +33,7 @@ body {
 .navbar ul {
   display: flex;
   align-items: center;
-  gap: 3rem;
+  gap: 2.5rem;
 }
 
 .navbar ul li {
@@ -73,4 +74,132 @@ body {
 
 .navbar ul .loginBtn:hover > a {
   color: var(--red-400);
+}
+
+.heroSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vw, 4rem);
+  gap: 2rem;
+}
+
+.heroSection .heroText {
+  max-width: 500px;
+}
+
+.heroSection .heroText h1 {
+  font-size: 3rem;
+  color: var(--blue-950);
+  margin-bottom: 1.5rem;
+}
+
+.heroSection .heroText p {
+  color: rgb(172, 172, 172);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+} 
+
+.heroSection .heroText .buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.heroSection .heroText .buttons .btn {
+  padding: 0.75rem 2rem;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: ease-in-out 0.3s;
+}
+
+.heroSection .heroText .buttons .btn-primary {
+  background-color: var(--blue-600);
+  color: var(--grey-50);
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.heroSection .heroText .buttons .btn-primary:hover {
+  background-color: white;
+  color: var(--blue-600);
+  border: 2px solid var(--blue-600);
+}
+
+.heroSection .heroText .buttons .btn-secondary {
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  color: grey;
+}
+
+.heroSection .heroText .buttons .btn-secondary:hover {
+  background-color: white;
+  color: var(--blue-950);
+  border: 2px solid var(--blue-950);
+}
+
+.heroImage {
+  flex: 1;
+  max-width: 600px;
+}
+
+.heroImage img {
+  width: 110%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.heroImage .element {
+  position: absolute;
+  inset: auto 0% 25% auto;
+  width: 35%;
+  aspect-ratio: 9 / 5;
+  background-color: var(--blue-600);
+  border-bottom-left-radius: 40%;
+  z-index: 0;
+}
+
+@media (max-width: 1230px) {
+  .heroImage .element {
+    position: absolute;
+    inset: auto 0% 35% auto;
+    width: 45%;
+    aspect-ratio: 9 / 5;
+    background-color: var(--blue-600);
+    border-bottom-left-radius: 40%;
+    z-index: 0;
+  }
+}
+
+@media (max-width: 1130px) {
+  .heroImage .element {
+    position: absolute;
+    inset: auto -10% 40% auto;
+    width: 40%;
+    aspect-ratio: 9 / 5;
+    background-color: var(--blue-600);
+    border-bottom-left-radius: 40%;
+    z-index: 0;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .heroSection {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .heroText {
+    max-width: 100%;
+  }
+
+  .heroText .buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
